@@ -1,0 +1,86 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User account document containing profile settings and master resume data.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "The unique Firebase Auth UID of the user."
+        },
+        "email": {
+          "type": "string",
+          "description": "The email address of the user."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "The full name or display name of the user."
+        },
+        "photoURL": {
+          "type": "string",
+          "description": "The avatar photo URL from Google Auth."
+        },
+        "profile": {
+          "type": "object",
+          "description": "The user's complete master profile, including experience, education, skills, projects, and biography."
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "ISO timestamp of account creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "ISO timestamp of last profile update."
+        }
+      },
+      "required": ["userId", "email"]
+    },
+    "GenerationRecord": {
+      "title": "GenerationRecord",
+      "description": "Saved generation record containing the target job, tailored resume, tailored cover letter, and ATS analysis.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier of the saved generation record."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Owner user ID."
+        },
+        "title": {
+          "type": "string",
+          "description": "Descriptive title for the saved generation (e.g. Senior Software Engineer at Stripe)."
+        },
+        "job": {
+          "type": "object",
+          "description": "The target job posting details and requirements."
+        },
+        "tailoredPackage": {
+          "type": "object",
+          "description": "The tailored resume, tailored cover letter, and ATS metrics package."
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Creation timestamp in ISO format."
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Last modified timestamp in ISO format."
+        }
+      },
+      "required": ["id", "userId", "title"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "Private user profile and master resume data. Only the authenticated user can access their own document."
+    },
+    "/users/{userId}/generations/{generationId}": {
+      "schema": "GenerationRecord",
+      "description": "History of tailored resume and cover letter generations saved by the user. Only the authenticated owner can read and write."
+    }
+  }
+}

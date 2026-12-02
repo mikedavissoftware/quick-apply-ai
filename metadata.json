@@ -1,0 +1,6 @@
+{
+  "name": "CareerCraft AI — Targeted Resume & Cover Letter Studio",
+  "description": "Scrapes job postings, tailors comprehensive resumes and cover letters with AI, and exports ready-to-send PDFs organized by company and job title.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
